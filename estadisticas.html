@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Estadísticas - TechSolutions</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Inventario TechSolutions</h1>
+        <nav><a href="index.html">Productos</a></nav>
+    </header>
+    <main>
+        <div class="container" style="max-width: 800px; border:none; border-bottom:1px solid #eee">
+            <h2>Estadísticas del Inventario</h2>
+            <hr>
+            <h3>Productos del más caro al más barato</h3>
+            <ul id="lista-caros"></ul>
+            <hr>
+            <h3>Precio Promedio de los Productos</h3>
+            <p id="promedio">₡0</p>
+            <hr>
+            <h3>Valor Total del Inventario</h3>
+            <p id="valor-total">₡0</p>
+            <hr>
+            <h3>Productos con Stock Crítico (menos de 5 unidades)</h3>
+            <ul id="lista-critico"></ul>
+            <br>
+            <a href="index.html" class="btn btn-cancel">Volver</a>
+        </div>
+    </main>
+    <script src="script.js"></script>
+    <script>window.onload = cargarEstadisticas;</script>
+</body>
+</html>

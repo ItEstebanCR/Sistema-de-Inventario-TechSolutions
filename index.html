@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Inventario TechSolutions</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Inventario TechSolutions</h1>
+        <nav>
+            <a href="index.html">Productos</a>
+            <a href="estadisticas.html">Estadísticas</a>
+        </nav>
+    </header>
+
+    <main>
+        <div id="view-home" class="container">
+            <h2>Sistema de Inventario – TechSolutions</h2>
+            <p>Seleccione una opción para continuar:</p>
+            <button onclick="changeView('inventory')" class="btn" style="background:#212529; color:white;">Ver Productos</button>
+            <a href="estadisticas.html" class="btn btn-white" style="border:1px solid #ccc">Ver Estadísticas</a>
+        </div>
+
+        <div id="view-inventory" style="display:none;">
+            <h2>Listado de Productos</h2>
+            <a href="agregar.html" class="btn btn-add">+ Agregar producto</a>
+            
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="Buscar por nombre...">
+                <button class="btn btn-search" onclick="buscarProducto()">Buscar</button>
+            </div>
+
+            <table id="tabla-productos">
+                <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Precio</th>
+                        <th>Stock</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="cuerpo-tabla"></tbody>
+            </table>
+            <a href="estadisticas.html" class="btn btn-stats">Ver estadísticas</a>
+        </div>
+    </main>
+
+    <footer>© 2026 – Sistema de Gestión de Inventario Inteligente</footer>
+
+    <script src="script.js"></script>
+    <script>
+        function changeView(view) {
+            document.getElementById('view-home').style.display = 'none';
+            document.getElementById('view-inventory').style.display = 'block';
+            renderTable();
+        }
+    </script>
+</body>
+</html>

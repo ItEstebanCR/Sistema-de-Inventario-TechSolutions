@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agregar Producto - TechSolutions</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Ajuste específico para que el formulario se vea igual a la foto */
+        .form-container-small {
+            max-width: 600px;
+            margin: 20px 50px;
+        }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; font-size: 14px; margin-bottom: 5px; }
+        .form-group input { width: 100%; padding: 8px; border: 1px solid #ced4da; border-radius: 4px; }
+        .btn-save { background-color: #198754; color: white; border: none; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Inventario TechSolutions</h1>
+        <nav>
+            <a href="index.html">Productos</a>
+            <a href="estadisticas.html">Estadísticas</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="form-container-small">
+            <h2 style="font-size: 24px; font-weight: normal;">Agregar Producto</h2>
+            
+            <div class="form-group">
+                <label for="nombre">Nombre:</label>
+                <input type="text" id="nombre">
+            </div>
+
+            <div class="form-group">
+                <label for="precio">Precio:</label>
+                <input type="number" id="precio">
+            </div>
+
+            <div class="form-group">
+                <label for="stock">Stock:</label>
+                <input type="number" id="stock">
+            </div>
+
+            <div style="display: flex; gap: 10px;">
+                <button onclick="nuevoProducto()" class="btn btn-save">Guardar</button>
+                <a href="index.html" class="btn btn-cancel">Cancelar</a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        © 2026 – Sistema de Gestión de Inventario Inteligente
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        function nuevoProducto() {
+            const nombre = document.getElementById('nombre').value;
+            const precio = parseFloat(document.getElementById('precio').value);
+            const stock = parseInt(document.getElementById('stock').value);
+
+            if (!nombre || isNaN(precio) || isNaN(stock)) {
+                alert("Por favor, completa todos los campos");
+                return;
+            }
+
+            let inventario = JSON.parse(localStorage.getItem('inventario')) || [];
+            const nuevoId = inventario.length > 0 ? inventario[inventario.length - 1].id + 1 : 1;
+            
+            inventario.push({ id: nuevoId, nombre, precio, stock });
+            localStorage.setItem('inventario', JSON.stringify(inventario));
+            
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>
